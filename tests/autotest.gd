@@ -27,7 +27,7 @@ func _ready() -> void:
 		if "=" in s: a[s.get_slice("=", 0).trim_prefix("--")] = s.substr(s.find("=") + 1)
 	Cfg.broker = _arg("broker")
 	Cfg.player_name = _arg("role")
-	Net.closed.connect(func(w: String) -> void: if not _arg("role") in ["shot", "ad"]: fail("kapandı: " + w))
+	Net.closed.connect(func(w: String) -> void: if not _arg("role") in ["shot", "ad", "reel"]: fail("kapandı: " + w))
 	await nap(0.3)
 	match _arg("role"):
 		"host": _host()
@@ -38,6 +38,7 @@ func _ready() -> void:
 		"vr": _vr()
 		"xr": _xr()
 		"ad": main.add_child(load("res://tools/ad.gd").new())
+		"reel": main.add_child(load("res://tools/reels.gd").new())
 
 func _host() -> void:
 	if _arg("net") == "lan": Net.host_lan()
